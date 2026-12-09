@@ -177,7 +177,7 @@ window.openStoreSaleSkuPreview=function(){
      '<div id="opsUsageVarianceFields" style="display:grid;gap:10px">'+result.ingredients.map(x=>
      '<div class="ops-card" data-usage-part="'+x.id+'" style="display:grid;gap:6px">'+
      '<b>'+escapeText(x.name)+' · 예상 '+pretty(x.amount)+' '+escapeText(x.unit)+'</b>'+
-     '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px">'+
+     '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:6px;min-width:0">'+
      ['관측 사용량','폐기량','서비스 추가량','허용오차(%)'].map((label,i)=>
        '<label style="display:grid;gap:4px">'+label+
        '<input type="number" inputmode="decimal" min="0" step="0.001" class="form-control" '+

@@ -47,5 +47,11 @@ assert.throws(()=>compare(parts,[rows[1],rows[0]]),/USAGE_VARIANCE_INVALID/);
 assert.throws(()=>compare([{...parts[0],amount:0},parts[1]],rows),/USAGE_VARIANCE_INVALID/);
 assert.throws(()=>compare([{...parts[0],amount:null},parts[1]],rows),/USAGE_VARIANCE_INVALID/);
 assert.throws(()=>compare([parts[0],{...parts[1],id:11}],rows),/USAGE_VARIANCE_INVALID/);
+// 320px: variance input grid must shrink below its column minimum instead of overflowing.
+assert.match(sku,/minmax\(min\(130px,100%\),1fr\)/,'320px variance fields must not overflow');
+assert.doesNotMatch(sku,/minmax\(130px,1fr\)/);
+const tight=compare(parts,[{...rows[0],observed:'155.001',tolerance:'0'},rows[1]]);
+assert.equal(tight[0].status,'OVER','zero tolerance flags any positive excess');
+assert.equal(tight[0].delta,0.001);
 new Function(sku);new Function(script);
 console.log('PASS MTG-13 actual calculator + UI: explicit waste/service/observation/tolerance, over/under, zero, stale input, no mutation');
